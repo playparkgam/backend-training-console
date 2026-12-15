@@ -1,0 +1,113 @@
+/* 강사 콘솔 — Unity 콘솔(화면규칙 6장)과 같은 색: 진행 중 파랑 / 완료 초록 / 막힘 주황 / 오프라인 회색 / 시작 전 회청. 빨강은 감점·초기화에만. */
+:root {
+  --bg: #e9edf2; --card: #ffffff; --ink: #1c2430; --muted: #6b7684; --line: #dde3ea;
+  --blue: #2f8cf5; --blue-soft: #e8f2fe; --green: #2e9d5b; --green-soft: #eaf6ef; --orange: #e8822a; --orange-soft: #fdf0e3;
+  --gray: #8a939e; --gray-soft: #eef0f3; --slate: #66788a; --red: #d64545; --btn: #5c6670;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.45 Pretendard, "Malgun Gothic", system-ui, sans-serif; word-break: keep-all; }
+[hidden] { display: none !important; }
+h1, h2 { margin: 0; }
+h2 { font-size: 17px; }
+button {
+  font: inherit; font-weight: 600; border: 0; border-radius: 999px; padding: 7px 16px; cursor: pointer;
+  background: var(--btn); color: #fff; white-space: nowrap;
+}
+button:hover { filter: brightness(1.08); }
+button:disabled { opacity: .45; cursor: default; filter: none; }
+button.primary, button.on { background: var(--blue); }
+button.danger { background: var(--red); }
+button.danger-outline { background: #fff; color: var(--red); border: 1.5px solid var(--red); }
+button.wide { width: 100%; margin-top: 8px; }
+input, select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+.card { background: var(--card); border-radius: var(--radius); box-shadow: 0 1px 3px rgba(20, 30, 45, .08); }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.center { text-align: center; }
+.grow { flex: 1; }
+.row { display: flex; gap: 8px; align-items: center; }
+.row.end { justify-content: flex-end; }
+.message { color: var(--muted); font-size: 14px; }
+.message.error { color: var(--red); }
+
+/* 로그인 */
+.login { min-height: 100%; display: grid; place-items: center; padding: 24px; }
+.login-card { width: min(380px, 100%); padding: 32px; display: grid; gap: 14px; }
+.login-card label { display: grid; gap: 6px; font-weight: 600; }
+.login-card .sub, .login-card .hint { margin: 0; color: var(--muted); font-size: 13px; }
+.login-card button { padding: 10px; }
+
+/* 콘솔 틀 */
+.console { height: 100%; display: grid; grid-template-rows: auto 1fr auto; gap: 12px; padding: 12px; }
+.bar { display: flex; gap: 12px; align-items: center; padding: 10px 16px; flex-wrap: wrap; }
+.brand { font-size: 19px; }
+.class-pick { display: flex; gap: 8px; align-items: center; font-weight: 600; }
+.badge { border-radius: 999px; padding: 3px 10px; font-size: 13px; font-weight: 700; color: #fff; }
+.badge.attention { background: var(--blue); }
+.body { display: grid; grid-template-columns: 330px 1fr; gap: 12px; min-height: 0; }
+.units, .main { padding: 16px; overflow: auto; min-height: 0; }
+.title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.tab.on { background: var(--blue); }
+
+/* 단원 진행 */
+.unit-row { display: grid; grid-template-columns: 1fr auto auto; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.unit-row .name { font-weight: 600; }
+.unit-row .meta { font-size: 12px; color: var(--muted); }
+.unit-row button { padding: 5px 11px; font-size: 13px; }
+
+/* 학생 카드 */
+.legend { display: flex; gap: 12px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.student {
+  text-align: left; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+  display: grid; gap: 2px; font-weight: 400; white-space: normal;
+}
+.student:hover { filter: none; border-color: var(--blue); }
+.student .top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.student .who { font-weight: 700; }
+.student .line2 { font-size: 14px; }
+.student .line3 { font-size: 12px; color: var(--muted); }
+.student.done { background: var(--green-soft); }
+.student.stuck { background: var(--orange-soft); }
+.student.stuck .line3 { color: var(--orange); font-weight: 600; }
+.student.offline { background: var(--gray-soft); }
+.pill { border-radius: 999px; padding: 1px 8px; font-size: 12px; font-weight: 700; color: #fff; }
+.inProgress .pill, .dot.inProgress { background: var(--blue); }
+.done .pill, .dot.done { background: var(--green); }
+.stuck .pill, .dot.stuck { background: var(--orange); }
+.offline .pill, .dot.offline { background: var(--gray); }
+.notStarted .pill, .dot.notStarted { background: var(--slate); }
+
+/* 상세·확인 창 */
+dialog { border: 0; padding: 20px; max-width: min(640px, 94vw); }
+dialog::backdrop { background: rgba(20, 28, 40, .45); }
+.detail h3 { margin: 0 0 4px; font-size: 18px; }
+.detail table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0; }
+.detail td, .detail th { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+.detail tr.current td { color: var(--blue); font-weight: 700; }
+.detail .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+.detail ul { margin: 4px 0; padding-left: 18px; font-size: 14px; }
+.confirm p { font-size: 16px; margin: 0 0 16px; }
+
+/* 평가 점수 */
+.scores { display: grid; grid-template-columns: 1fr 300px; gap: 12px; }
+.table-wrap { overflow: auto; }
+#score-table { border-collapse: collapse; font-size: 14px; width: 100%; }
+#score-table th, #score-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: center; white-space: nowrap; }
+#score-table td:first-child, #score-table th:first-child, #score-table td:nth-child(2), #score-table th:nth-child(2) { text-align: left; }
+#score-table tbody tr { cursor: pointer; }
+#score-table tbody tr:hover, #score-table tbody tr.sel { background: var(--blue-soft); }
+.minus { color: var(--red); font-weight: 600; }
+.score-detail { border-left: 1px solid var(--line); padding-left: 12px; font-size: 14px; }
+.score-detail li { margin: 2px 0; }
+.export-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+  .body { grid-template-columns: 1fr; }
+  .scores { grid-template-columns: 1fr; }
+  .score-detail { border-left: 0; padding-left: 0; }
+}
+.small-btn { padding: 2px 10px; font-size: 12px; margin-left: 4px; }

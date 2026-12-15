@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>강사 콘솔 · 다이본더 실습</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <!-- 로그인 -->
+  <main id="login" class="login" hidden>
+    <form id="login-form" class="card login-card">
+      <h1>강사 콘솔</h1>
+      <p class="sub">다이본더 실습 · 경남대학교 반도체 부트캠프</p>
+      <label>이메일 <input id="login-email" type="email" autocomplete="username" required></label>
+      <label>비밀번호 <input id="login-password" type="password" autocomplete="current-password" required></label>
+      <button class="primary" type="submit">로그인</button>
+      <p id="login-message" class="message" role="alert"></p>
+      <p class="hint">강사 계정은 관리자가 만듭니다. 학생은 실습 프로그램(Windows)에서 로그인하세요.</p>
+    </form>
+  </main>
+
+  <!-- 콘솔 -->
+  <div id="console" class="console" hidden>
+    <header class="card bar">
+      <strong class="brand">강사 콘솔</strong>
+      <span id="me" class="muted"></span>
+      <label class="class-pick">반 <select id="class-select"></select></label>
+      <span id="attention-badge" class="badge attention" hidden>주목 중 · 학생 화면 잠김</span>
+      <span class="grow"></span>
+      <span id="online" class="muted"></span>
+      <button id="attention" class="primary"></button>
+      <button id="logout">로그아웃</button>
+    </header>
+
+    <div class="body">
+      <aside class="card units">
+        <div class="title-row"><h2>단원 진행</h2><span class="muted small">눌러서 열고 닫기</span></div>
+        <div id="unit-list"></div>
+        <p class="small">U6 오류 지정 (단원을 열 때 학생에게 낼 오류)</p>
+        <button id="u6-error" class="wide"></button>
+        <button id="reset-all" class="wide danger-outline">전체 초기화</button>
+      </aside>
+
+      <section class="card main">
+        <div id="tab-status">
+          <div class="title-row"><h2 id="status-title">학생 현황</h2><span id="legend" class="legend"></span></div>
+          <div id="cards" class="cards"></div>
+          <p id="empty" class="muted center" hidden>이 반에 가입한 학생이 아직 없습니다. 학생이 실습 프로그램에서 반 코드로 가입하면 여기에 나타납니다.</p>
+        </div>
+        <div id="tab-scores" hidden>
+          <div class="title-row"><h2>평가 점수</h2><span class="muted small">학생마다 단원별 마지막 평가 · <b>*</b> 미완료 · – 미응시 · 행을 누르면 감점 사유</span></div>
+          <div class="scores">
+            <div class="table-wrap"><table id="score-table"></table></div>
+            <div id="score-detail" class="score-detail"></div>
+          </div>
+        </div>
+        <div id="tab-export" hidden>
+          <div class="title-row"><h2>기록 내보내기</h2></div>
+          <p class="muted">엑셀에서 열리는 CSV(UTF-8) 파일을 내려받습니다. 파일 이름: 종류_반_날짜_시각.csv</p>
+          <div class="export-buttons">
+            <button data-export="status" class="primary">현황 CSV</button>
+            <button data-export="scores" class="primary">평가 점수 CSV</button>
+            <button data-export="steps" class="primary">단계 기록 CSV</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="card bar">
+      <button class="tab" data-tab="status">현황</button>
+      <button class="tab" data-tab="scores">평가 점수</button>
+      <button class="tab" data-tab="export">기록 내보내기</button>
+      <span id="message" class="message" role="status"></span>
+      <span class="grow"></span>
+      <span id="updated" class="muted small"></span>
+    </footer>
+  </div>
+
+  <!-- 학생 상세 -->
+  <dialog id="detail" class="card detail"></dialog>
+  <!-- 확인 -->
+  <dialog id="confirm" class="card confirm">
+    <p id="confirm-text"></p>
+    <div class="row end"><button id="confirm-cancel">취소</button><button id="confirm-ok" class="danger"></button></div>
+  </dialog>
+</body>
+</html>
